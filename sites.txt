@@ -1,0 +1,6 @@
+https://google.com
+https://github.com
+https://wikipedia.org
+https://python.org
+https://aws.amazon.com
+https://this-site-does-not-exist.invalid
