@@ -15,13 +15,13 @@ for site in sites:
     status = "DOWN"
 
     try:
-        response = requests.get(site, timeout=5)
+        response = requests.get(site, timeout=10, headers={"User-Agent": "website-checker/1.0"})
         code = response.status_code
         time_ms = round(response.elapsed.total_seconds() * 1000)
         if code < 400:
             status = "UP"
-    except requests.exceptions.RequestException:
-        pass  # no reply, so it stays DOWN
+    except requests.exceptions.RequestException as error:
+        print(f"  Reason: {type(error).__name__}")
 
     if status == "DOWN":
         any_down = True
